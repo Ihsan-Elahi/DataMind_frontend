@@ -82,9 +82,9 @@ function Navbar({ setMobileOpen }) {
       <div className="flex shrink-0 items-center gap-3 sm:gap-5">
         {user ? (
           <>
-            <span className="relative rounded-xl border border-slate-200 p-2.5 text-slate-500">
+            {/* <span className="relative rounded-xl border border-slate-200 p-2.5 text-slate-500">
               <Bell size={19} aria-hidden="true" />
-            </span>
+            </span> */}
             <div className="relative" ref={profileRef}>
               <button
                 ref={triggerRef}
