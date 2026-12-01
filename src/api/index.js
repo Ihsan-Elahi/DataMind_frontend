@@ -547,6 +547,23 @@ export const api = {
     return updateMockJob(jobId, advanceMockJob);
   },
 
+  async getJobGallery(jobId, { page = 1, limit = 20, filter = "all", search = "" } = {}) {
+    const query = new URLSearchParams({
+      page: String(page),
+      limit: String(limit),
+      filter,
+      search,
+    });
+    const path = `/api/jobs/${encodeURIComponent(jobId)}/gallery?${query}`;
+    return requestJson(path);
+  },
+
+  async getJobGalleryImage(jobId, imageIndex, size = "thumbnail") {
+    const path = `/api/jobs/${encodeURIComponent(jobId)}/gallery/images/${encodeURIComponent(imageIndex)}?size=${encodeURIComponent(size)}`;
+    const response = await request(path);
+    return response.blob();
+  },
+
   async deleteJob(jobId) {
     if (!USE_MOCK) {
       await requestJson(`/api/jobs/${encodeURIComponent(jobId)}`, {

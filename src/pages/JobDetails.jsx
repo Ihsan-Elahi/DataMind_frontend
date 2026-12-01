@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowDownToLine, ArrowLeft, Trash2 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, USE_MOCK } from "../api";
+import ResultsGallery from "../components/ResultsGallery";
 const terminalStatuses = new Set(["COMPLETED", "FAILED", "CANCELLED"]);
 
 function JobDetails() {
@@ -216,10 +217,6 @@ function JobDetails() {
             Inference completed successfully. The result archive contains the
             predictions, summary report, and manifest.
           </p>
-          <p className="mt-2 text-xs text-slate-400">
-            Mock mode generates illustrative results only; no inference is run.
-          </p>
-
           {USE_MOCK && (
             <p className="mt-2 text-xs text-slate-400">
               Mock mode generates illustrative results only; no inference is
@@ -291,6 +288,7 @@ function JobDetails() {
           </button>
         </section>
       )}
+      {status === "COMPLETED" && <ResultsGallery key={id} jobId={id} />}
     </>
   );
 }
